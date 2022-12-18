@@ -1,3 +1,3 @@
 - [Home](https://github.com/MadLadSquad/UntitledRuntimeLibraryLoader/wiki/Home)
 - [Install & Config](https://github.com/MadLadSquad/UntitledRuntimeLibraryLoader/wiki/Install-&-Config)
-- Usage
+- [Usage](https://github.com/MadLadSquad/UntitledRuntimeLibraryLoader/wiki/Usage)
