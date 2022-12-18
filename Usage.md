@@ -26,6 +26,8 @@ void begin()
 ```
 As you can see the library we made is a C++ one, to compile with C semantics you need to wrap your functions under `extern "C"` otherwise name mangling will be enabled
 
+Make sure that if compiling for a Unix system, you need to enable `-fPIC` in your compiler flags. This way you can have [PIC(Position Independent Code)](https://en.wikipedia.org/wiki/Position-independent_code)
+
 ## Using the library
 ### C++ API
 The C++ API provides some good syntactic sugar like templates that generally make your life better. The library looks like this:
@@ -117,3 +119,6 @@ void load()
 }
 ```
 Here to load a function we call `dlsym_func` to load a C function pointer. For loading variables we also have `dlsym_var` and a generic `dlsym` that just returns a `void*` where you can manually cast your variables/functions
+
+### Compiling your application
+This library depends on `libdl` when compiling on Unix based systems so make sure you are linking against it
