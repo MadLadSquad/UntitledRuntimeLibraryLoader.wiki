@@ -9,6 +9,9 @@ To install the C API simply add all the C++ API files and the following C files
 1. `curll.h`
 1. `curll.cpp`
 
+## Unix libraries
+On Unix based systems the library needs to be linked against `libdl`
+
 ## Configuring
 ### `std::function` support
 The library offers optional `std::function` support when enabling the `URLL_USE_FUNCTIONAL` macro
