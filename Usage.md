@@ -52,7 +52,7 @@ namespace URLL
     char* dlerror() noexcept;
 }
 ```
-First you need to load a library from a file. This is how the library is intended to be used:
+First you need to include the `urll.h` header file, after that you need to load a library from a file. This is how the library is intended to be used:
 1. Call `dlopen` with a string argument being the path to the library you want to load, save the handle pointer
 1. Call one of the `dlsym` functions to load a symbol and check if it has been successfully loaded by checking if the return value is not `nullptr`
 1. Use your functions
@@ -97,7 +97,7 @@ char* urll_dlerror();
 ```
 notice how if we compare with the C++ API, the only differences in most cases are that the names are prefixed with `urll_` to signify the missing of the namespaces feature in C
 
-Here is an example that uses the C API
+Here is an example that uses the C API. Remember that for the C API you need to include the `curll.h` header
 ```c
 void load()
 {
