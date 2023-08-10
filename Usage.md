@@ -57,6 +57,7 @@ namespace URLL
 }
 ```
 First you need to include the `urll.h` header file, after that you need to load a library from a file. This is how the library is intended to be used:
+
 1. Call `dlopen` with a string argument being the path to the library you want to load, save the handle pointer
 1. Call one of the `dlsym` functions to load a symbol and check if it has been successfully loaded by checking if the return value is not `nullptr`
 1. Use your functions

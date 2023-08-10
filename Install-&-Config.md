@@ -1,11 +1,13 @@
 ## Installing the library
 ### C++ API
 To install the C++ API simply add the following files to your project:
+
 1. `urll.h`
 1. `urll.cpp`
 
 ### C API
 To install the C API simply add all the C++ API files and the following C files
+
 1. `curll.h`
 1. `curll.cpp`
 
