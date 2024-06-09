@@ -1,11 +1,11 @@
 ## Prerequisites
-First we need to get the library we want to load, here we will make a small example library
+First, we need to get the library we want to load. Here we will make a small example library.
 
-Loading dynamic libraries at runtime is an operation where at runtime you use the OS' API to load symbols from a 
-shared library. This library loads named functions, that being functions whose names are not under the influence of 
-name mangling. Because of this your functions have to be exported with C semantics
+Loading dynamic libraries at runtime is an operation, where at runtime, you use the OS' API to load symbols from a 
+shared library. This library loads named functions, that being, functions whose names are not under the influence of 
+name mangling. Because of this, your functions have to be exported with C semantics.
 
-To create a library simply write some C or C++ code like this:
+To create a library, simply write some C or C++ code like this:
 
 Header:
 ```cpp
@@ -26,18 +26,18 @@ void begin()
     std::cout << "begin" << std::endl;
 }
 ```
-As you can see the library we made is a C++ one, to compile with C semantics you need to wrap your functions under 
-`extern "C"` otherwise name mangling will be enabled
+As you can see, the library we made is a C++ one. To compile with C semantics, you need to wrap your functions under a
+`extern "C"` block. Otherwise name mangling will be enabled.
 
-Make sure that if compiling for a Unix system, you need to enable `-fPIC` in your compiler flags. 
-This way you can have [PIC(Position Independent Code)](https://en.wikipedia.org/wiki/Position-independent_code)
+Make sure that, when compiling for a Unix system, you have enabled `-fPIC` in your compiler flags.
+This way you can have [PIC(Position Independent Code)](https://en.wikipedia.org/wiki/Position-independent_code).
 
-On Windows make sure all the functions you want to export are prefixed with `__declspec(dllexport)` otherwise they 
-will not be exported from the DLL
+On Windows, make sure that all the functions you want to export are prefixed with `__declspec(dllexport)`, otherwise they
+will not be exported from the DLL.
 
 ## Using the library
 ### C++ API
-The C++ API provides some good syntactic sugar like templates that generally make your life better. 
+The C++ API provides some good syntactic sugar, like templates, that generally make your life better.
 The library looks like this:
 ```cpp
 namespace URLL
@@ -62,16 +62,16 @@ namespace URLL
     char* dlerror() noexcept;
 }
 ```
-First you need to include the `urll.h` header file, after that you need to load a library from a file. 
+First, you need to include the `urll.h` header file. After that you need to load a library from a file.
 This is how the library is intended to be used:
 
-1. Call `dlopen` with a string argument being the path to the library you want to load, save the handle pointer
-1. Call one of the `dlsym` functions to load a symbol and check if it has been successfully loaded by checking if the return value is not `nullptr`
+1. Call `dlopen` with a string argument, set to the path to the library you want to load and save the returned handle pointer to a variable
+1. Call one of the `dlsym` functions to load a symbol, and check if it has been successfully loaded, by checking if the return value is not `nullptr`
 1. Use your functions
 1. When you're done with using the functions, simply call `dlclose`
-1. If there is any error along the way call `dlerror` to get an error message
+1. If there is any error along the way, call `dlerror` to get an error message
 
-All functions are under the `URLL` namespace. Here is an example of the C++ API
+All functions are under the `URLL` namespace. Here is an example of the C++ API:
 ```cpp
 void load()
 {
@@ -90,12 +90,12 @@ void load()
 ```
 The code is completely compatible with the library example we listed above.
 
-On the line where we use `dlsym` we use the `std::function` support and templates. 
-This as said in the last page is enabled using the `URLL_USE_FUNCTIONAL` macro
+On the line where we use `dlsym`, we use the `std::function` support and templates.
+This, as said in the last page, can be enabled using the `URLL_USE_FUNCTIONAL` macro.
 
-We also have a generic `dlsym` that just returns a `void*` that you can use to manually cast to the type of your 
-variable/function. Additionally, we also provide support for C function pointers using the `dlsym_func` function and 
-support for variables using the `dlsym_var` function. 
+We also have a generic `dlsym` function, that just returns a `void*`, that you can use to manually cast to the type of your 
+variable/function. Additionally, we also provide support for C function pointers, using the `dlsym_func` function and
+support for variables using the `dlsym_var` function.
 
 ### C API
 The C API is much more bare-bones, it looks like this:
@@ -113,7 +113,7 @@ char* urll_dlerror();
 notice how if we compare with the C++ API, the only differences in most cases are that the names are prefixed with 
 `urll_` to signify the missing of the namespaces feature in C.
 
-Here is an example that uses the C API. Remember that for the C API you need to include the `curll.h` header:
+Here is an example that uses the C API. Remember that, for the C API, you need to include the `curll.h` header:
 ```c
 void load()
 {
@@ -132,8 +132,8 @@ void load()
     urll_dlclose(handle);
 }
 ```
-Here to load a function we call `dlsym_func` to load a C function pointer. For loading variables we also have 
-`dlsym_var` and a generic `dlsym` that just returns a `void*` where you can manually cast your variables/functions.
+Here, to load a function, we call `dlsym_func`. For loading variables we also have
+`dlsym_var`, and a generic `dlsym`, that just returns a `void*` which you can manually cast your variables/functions.
 
 ### Compiling your application
-This library depends on `libdl` when compiling on Unix based systems so make sure you are linking against it
+This library depends on `libdl` when compiling on Unix based systems, so make sure you are linking against it.
