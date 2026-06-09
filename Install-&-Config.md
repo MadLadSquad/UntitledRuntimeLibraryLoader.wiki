@@ -12,12 +12,12 @@ To install the C API, simply add all the C++ API files, and the following C file
 1. `curll.cpp`
 
 ## Unix libraries
-On Unix based systems, the library needs to be linked against `libdl`.
+On Unix-based systems, the library needs to be linked against `libdl`.
 
 ## Configuring
 ### `std::function` support
 The library offers optional `std::function` support when the `URLL_USE_FUNCTIONAL` macro is enabled.
 
 ### Exporting functions out of DLL boundaries
-If you want to export the symbols of the library out of a DLL, simply define the `MLS_EXPORT_LIBRARY` macro. 
-Then when building the library, make sure the macro `MLS_LIB_COMPILE` is enabled.
+If you want to export the symbols of the library out of a DLL, simply define the `MLS_EXPORT_LIBRARY` macro.
+Then, when building the library, make sure the macro `MLS_LIB_COMPILE` is enabled.
