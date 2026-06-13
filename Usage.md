@@ -48,7 +48,7 @@ namespace URLL
     void* dlsym(void* handle, const char* name, std::function<T(T2...)>& function) noexcept;
 
     template<typename T>
-    void* dlsym_val(void* handle, const char* name, T* var) noexcept;
+    void* dlsym_var(void* handle, const char* name, T*& var) noexcept;
 
     template<typename T>
     void* dlsym_func(void* handle, const char* name, T& var) noexcept;
@@ -104,7 +104,7 @@ void* urll_dlopen(const char* location);
 
 void* urll_dlsym(void* handle, const char* name);
 void* urll_dlsym_func(void* handle, const char* name, void** function);
-void* urll_dlsym_var(void* handle, const char* name, void* var);
+void* urll_dlsym_var(void* handle, const char* name, void** var);
 
 int urll_dlclose(void* handle);
 
