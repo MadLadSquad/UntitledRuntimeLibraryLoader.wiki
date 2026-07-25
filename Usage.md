@@ -42,7 +42,14 @@ The library looks like this:
 ```cpp
 namespace URLL
 {
+    // Libraries are always loaded in lazy mode. A null location returns a handle to the main
+    // program, on Windows too, but there it only resolves symbols exported by the executable
+    // itself, not by the libraries it links against
     void* dlopen(const char* location) noexcept;
+
+    // A null handle is not supported. On glibc it happens to search every loaded library, since
+    // RTLD_DEFAULT is null there, but Windows offers no cheap equivalent and simply fails
+    void* dlsym(void* handle, const char* name) noexcept;
 
     template<typename T, typename... T2>
     void* dlsym(void* handle, const char* name, std::function<T(T2...)>& function) noexcept;
@@ -53,12 +60,12 @@ namespace URLL
     template<typename T>
     void* dlsym_func(void* handle, const char* name, T& var) noexcept;
 
-    void* dlsym(void* handle, const char* name) noexcept;
-
     // returns 0 on success, everything else must be an error
     int dlclose(void* handle) noexcept;
 
-    // returns a string with the corresponding error, if there is no error it returns null
+    // returns a string with the corresponding error, if there is no error it returns null. Reading
+    // the error clears it, so 2 calls in a row will always report null the second time. The buffer
+    // is owned by the calling thread and is invalidated by that thread's next dlerror() call
     char* dlerror() noexcept;
 }
 ```
@@ -100,14 +107,22 @@ support for variables using the `dlsym_var` function.
 ### C API
 The C API is much more bare-bones; it looks like this:
 ```c
+// Libraries are always loaded in lazy mode. A null location returns a handle to the main
+// program, on Windows too, but there it only resolves symbols exported by the executable
+// itself, not by the libraries it links against
 void* urll_dlopen(const char* location);
 
+// A null handle is not supported. On glibc it happens to search every loaded library, since
+// RTLD_DEFAULT is null there, but Windows offers no cheap equivalent and simply fails
 void* urll_dlsym(void* handle, const char* name);
 void* urll_dlsym_func(void* handle, const char* name, void** function);
 void* urll_dlsym_var(void* handle, const char* name, void** var);
 
 int urll_dlclose(void* handle);
 
+// returns a string with the corresponding error, if there is no error it returns null. Reading
+// the error clears it, so 2 calls in a row will always report null the second time. The buffer
+// is owned by the calling thread and is invalidated by that thread's next urll_dlerror() call
 char* urll_dlerror();
 ```
 Notice how if we compare with the C++ API, the only differences in most cases are that the names are prefixed with
